@@ -39,8 +39,9 @@ mybatis:
   #mybatis指定bean所在包
   type-aliases-package: com.vue.model
   #指定映射文件
-  mapper-locations: classpath:mapper/*.xml
+#  mapper-locations: classpath:mapper/*.xml
   #打印sql到控制台
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
 

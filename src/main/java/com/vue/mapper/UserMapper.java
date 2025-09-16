@@ -1,7 +1,9 @@
 package com.vue.mapper;
 
 import com.vue.model.UserModel;
+import com.vue.privoder.UserModelSqlProvider;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.SelectProvider;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -10,10 +12,9 @@ import java.util.List;
 @Repository
 public interface UserMapper {
 
-    List<UserModel> findAll();
-    UserModel findById(Long id);
-    UserModel findByUserName(String userName, String password);
-    boolean insert(UserModel userModel);
-    boolean update(UserModel userModel);
-    boolean deleteById(Long id);
+    @SelectProvider(type = UserModelSqlProvider.class, method = "getByUserNamePassword")
+    public UserModel login(String userName, String password);
+
+    @SelectProvider(type = UserModelSqlProvider.class, method = "getUserList")
+    public List<UserModel> getUserList();
 }

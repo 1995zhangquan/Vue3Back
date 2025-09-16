@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Slf4j
@@ -44,6 +45,11 @@ public class UserController {
             dataMap.put("msg", "用户名或密码错误");
         }
         return dataMap;
+    }
+
+    @RequestMapping("list")
+    public List<UserModel> list() {
+        return userService.getUserList();
     }
 
 }
