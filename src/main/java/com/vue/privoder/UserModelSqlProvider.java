@@ -1,7 +1,5 @@
 package com.vue.privoder;
 
-import com.vue.model.UserModel;
-
 public class UserModelSqlProvider {
 
     public String getUserList() {
@@ -9,7 +7,7 @@ public class UserModelSqlProvider {
     }
 
     public String getByUserNamePassword(String userName, String password) {
-        return "select * from user_model where userName = '" + userName + "' and password = '" + password + "'";
+        return "select * from user_model where user_name = '" + userName + "' and password = '" + password + "'";
     }
 
 }
